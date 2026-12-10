@@ -165,7 +165,13 @@ Take the most recent message where `is_from_me` is `false` and grab its `id`. Te
 linq messages react <message-id> --type love --json
 ```
 
-Reaction types: `love`, `like`, `dislike`, `laugh`, `emphasize`, `question`, `custom` (with `--emoji 🔥`). Add `--operation remove` to undo.
+Reaction types:
+
+- `love`, `like`, `dislike`, `laugh`, `emphasize`, `question` — standard tapbacks, no extra input.
+- `custom` — any emoji or image as a tapback. In the CLI, pass `--emoji 🔥`. Image tapbacks take `url` or `attachment_id` instead.
+- `sticker` — an emoji or image peeled onto the message bubble. Takes exactly one of `emoji`, `url` or `attachment_id`. Stickers can't be removed.
+
+Add `--operation remove` to undo a tapback. The CLI doesn't support stickers or image tapbacks yet; for those, call `POST /v3/messages/{messageId}/reactions` through the API or `@linqapp/sdk` directly.
 
 **Then stop and ask:** *"Did you see the ❤️ appear on your message?"* Wait for confirmation.
 
